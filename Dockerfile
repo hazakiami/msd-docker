@@ -14,8 +14,8 @@ ARG MSD_BRANCH=master
 # bsd-compat-headers 必须装：musl libc 不提供 <sys/queue.h>（glibc 有），
 # 源码 src/stream_hub.h 依赖它，缺了会报 fatal error: sys/queue.h: No such file or directory
 RUN set -eux; \
-    sed -i 's|dl-cdn.alpinelinux.org|mirrors.tuna.tsinghua.edu.cn|g' /etc/apk/repositories; \
-    grep -q 'mirrors.tuna.tsinghua.edu.cn' /etc/apk/repositories; \
+    sed -i -E 's#^https?://[^/]+(/alpine)?/#https://mirrors.tuna.tsinghua.edu.cn/alpine/#' /etc/apk/repositories; \
+    grep -q 'mirrors.tuna.tsinghua.edu.cn/alpine/' /etc/apk/repositories; \
     apk add --no-cache \
         build-base cmake bsd-compat-headers \
         tar gzip curl ca-certificates
